@@ -1,0 +1,42 @@
+name: Replay checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    name: Python ${{ matrix.python }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check decisions and reference outputs
+        run: python -B -m unittest discover -s tests -v
+      - name: Verify the saved report
+        run: python -B verify.py examples/cycle.json examples/expected.json
+      - name: Cross-check both examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          for trace in examples/cycle.json examples/gain.json; do
+            python -B batory_replay.py "$trace" --json | python -B verify.py "$trace" -
+          done

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "baseline": "v1",
+  "holdout": ["unseen"],
+  "rounds": [{"candidate": "v2", "panel": ["selection"]}],
+  "scores": {
+    "v1": {"selection": 0, "unseen": 0},
+    "v2": {"selection": 1, "unseen": 1}
+  }
+}

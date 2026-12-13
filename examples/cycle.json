@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "baseline": "alpha",
+  "holdout": ["h1", "h2", "h3", "h4"],
+  "rounds": [
+    {"candidate": "beta", "panel": ["a1", "a2", "a3"]},
+    {"candidate": "alpha", "panel": ["b1", "b2", "b3"]}
+  ],
+  "scores": {
+    "alpha": {"a1": 1, "a2": 0, "a3": 0, "b1": 1, "b2": 1, "b3": 0, "h1": 1, "h2": 1, "h3": 0, "h4": 0},
+    "beta":  {"a1": 1, "a2": 1, "a3": 0, "b1": 1, "b2": 0, "b3": 0, "h1": 1, "h2": 0, "h3": 0, "h4": 0}
+  }
+}

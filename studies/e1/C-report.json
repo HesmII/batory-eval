@@ -1,0 +1,55 @@
+{
+  "accepted": 2,
+  "endpoint": "p4930ef8e87501cb6",
+  "holdout": {
+    "baseline_hits": 13,
+    "final_hits": 22,
+    "gain": 9,
+    "tasks": 22
+  },
+  "input_sha256": "f6701e52f98c7fa5f63a95263483f99111b2128c918aad844c3aa983abbabb90",
+  "returns": 0,
+  "schema": 1,
+  "steps": [
+    {
+      "accepted": false,
+      "candidate": "p6cd0dae1826939d7",
+      "candidate_hits": 3,
+      "current": "pe84f155cbd9b82db",
+      "current_hits": 4,
+      "returned": false
+    },
+    {
+      "accepted": false,
+      "candidate": "pbf4b71b71c83928e",
+      "candidate_hits": 4,
+      "current": "pe84f155cbd9b82db",
+      "current_hits": 4,
+      "returned": false
+    },
+    {
+      "accepted": true,
+      "candidate": "p8e248aa5c3866d5d",
+      "candidate_hits": 5,
+      "current": "pe84f155cbd9b82db",
+      "current_hits": 2,
+      "returned": false
+    },
+    {
+      "accepted": false,
+      "candidate": "pd42c91ab93ef55ee",
+      "candidate_hits": 4,
+      "current": "p8e248aa5c3866d5d",
+      "current_hits": 4,
+      "returned": false
+    },
+    {
+      "accepted": true,
+      "candidate": "p4930ef8e87501cb6",
+      "candidate_hits": 6,
+      "current": "p8e248aa5c3866d5d",
+      "current_hits": 5,
+      "returned": false
+    }
+  ]
+}

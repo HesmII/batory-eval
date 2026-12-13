@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "input_sha256": "23f15fa99b36a97b73f00553e8a3ddd1354d0a008354ac57a59e2fa5ae3ae3be",
+  "steps": [
+    {
+      "current": "alpha",
+      "candidate": "beta",
+      "current_hits": 1,
+      "candidate_hits": 2,
+      "accepted": true,
+      "returned": false
+    },
+    {
+      "current": "beta",
+      "candidate": "alpha",
+      "current_hits": 1,
+      "candidate_hits": 2,
+      "accepted": true,
+      "returned": true
+    }
+  ],
+  "endpoint": "alpha",
+  "accepted": 2,
+  "returns": 1,
+  "holdout": {
+    "tasks": 4,
+    "baseline_hits": 2,
+    "final_hits": 2,
+    "gain": 0
+  }
+}
