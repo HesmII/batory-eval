@@ -1,4 +1,4 @@
-![Batory Replay — Which changes actually helped? Winter 2026](docs/assets/cover.svg)
+![Batory Replay — Replay and verify selection decisions](docs/assets/cover.svg)
 
 # Batory Replay
 

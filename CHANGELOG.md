@@ -1,6 +1,6 @@
 # Release notes
 
-## 0.2.0 · Winter 2026 · Release candidate
+## 0.2.0 · Release candidate
 
 - Explore [the offline report](report.html) and compare five decision rules across groups and data splits.
 - Rebuild E2, E3 and E2.1 from [recorded choices](studies/README.md) with one Python command. The new tests compare the console output data and browser snapshot against a common reference.
