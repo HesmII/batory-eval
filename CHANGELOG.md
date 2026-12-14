@@ -1,6 +1,13 @@
 # Release notes
 
-## 0.1.0 · Unreleased
+## 0.2.0 · Winter 2026 · Release candidate
+
+- Explore [the offline report](report.html) and compare five decision rules across groups and data splits.
+- Rebuild E2, E3 and E2.1 from [recorded choices](studies/README.md) with one Python command. The new tests compare the console output data and browser snapshot against a common reference.
+- See how 31 and 52 accepted regressions can lead to the same final holdout accuracy.
+- Keep the existing command-line interface, trace schema and frozen cycle examples unchanged.
+
+## 0.1.0 · Earlier review draft
 
 Batory Replay reconstructs an ordered selection trace and measures whether local wins led to a better endpoint.
 

@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Batory Replay • Interactive example</title>
 <style>
-:root{color-scheme:light;--ink:#132e30;--muted:#516864;--line:#cfd8ce;--accent:#abf2cb;--gold:#ffda8b}
+:root{color-scheme:light;--ink:#112b40;--muted:#516864;--line:#d5e0e5;--accent:#99edda;--gold:#ffda8b}
 *{box-sizing:border-box}
-body{margin:0 auto;width:min(1080px,92%);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f6f7f1;color:var(--ink)}
+body{margin:0 auto;width:min(1080px,92%);font:16px/1.5 "Segoe UI",Arial,sans-serif;background:#f0f5f7;color:var(--ink)}
 button{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation}
 button:focus-visible,summary:focus-visible{outline:3px solid #ee7b22;outline-offset:3px}
 button:disabled{opacity:.42;cursor:default}
@@ -26,7 +26,7 @@ p,h2{margin:0}h2{font-size:21px;letter-spacing:-.025em}
 .switch{border:1px solid var(--line);border-radius:24px;padding:4px;gap:2px;background:#fff}
 .switch button,.nav button{background:transparent;border:0;border-radius:20px;padding:9px 16px;font-weight:600;font-size:14px}
 .switch [aria-pressed=true]{color:white;background:var(--ink)}
-.canvas{background:#102e30;color:#fff;border-radius:18px;padding:26px 32px}
+.canvas{background:#0b293f;color:#fff;border-radius:18px;padding:26px 32px}
 .canvas .label{color:#b4d2cb}
 .status{color:var(--gold);text-align:right}
 .rail{gap:0;justify-content:center;min-height:145px;margin:12px 0}
@@ -68,7 +68,7 @@ header{padding:16px 0}.brand{font-size:17px;gap:6px}.brand svg{height:24px}.sour
 </style>
 </head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 8h19a8 8 0 0 1 0 16H11" stroke="#146451" stroke-width="4" fill="none"/><circle cx="7" cy="8" r="6" fill="#132e30"/><path d="M14 16 2 24l12 8Z" fill="#146451"/></svg>Batory Replay</div><span class="source">v0.1.0 · Offline demo</span></header>
+<header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 8h19a8 8 0 0 1 0 16H11" stroke="#146451" stroke-width="4" fill="none"/><circle cx="7" cy="8" r="6" fill="#112b40"/><path d="M14 16 2 24l12 8Z" fill="#146451"/></svg>Batory Replay</div><span class="source">v0.2.0 · Offline demo</span></header>
 <main>
 <div class="row intro">
 <div><h1 id="title">Two wins. Zero gain.</h1><p>Does a better score each round mean a better final result?</p></div>

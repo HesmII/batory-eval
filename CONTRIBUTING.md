@@ -6,7 +6,7 @@ For a reproducible report include the Python version, exact command, synthetic i
 
 For changes to scoring, include a hand-calculated counterexample and tests. Keep the two scoring paths separate. A change to the meaning of an accepted step, return or gain needs a new protocol version. Preserve old reference cases, including negative results.
 
-Run the suite from the package root before sharing a change.
+Run the suite from the package root before sharing a change. For a new study, document the hypothesis, data split, selection rule and resource budget before collecting proposals. Include rejected proposals and any corrections. Keep raw conversation history and personal identifiers out of the dataset. The [study index](studies/README.md) documents the current measurements.
 
 ```sh
 python -B -m unittest discover -s tests -v

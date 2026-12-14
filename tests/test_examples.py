@@ -38,7 +38,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("MATCH", run("verify.py", path, "-", report=raw))
 
     def test_document_links(self):
-        for doc in [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
+        for doc in ROOT.rglob("*.md"):
             for href in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
                 if "://" in href:
                     continue

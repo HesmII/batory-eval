@@ -1,26 +1,32 @@
+![Batory Replay — Which changes actually helped? Winter 2026](docs/assets/cover.svg)
+
 # Batory Replay
 
-**Two wins. One return. Zero final gain.**
+**Audit the decisions behind a score.** Batory Replay reconstructs an ordered series of proposals, flags returns to earlier states and compares the endpoint with a fixed baseline on unseen tasks.
 
-Batory Replay checks whether a sequence of accepted changes improves on its starting point. Feed it a JSON file of binary task scores. It reconstructs the decisions, flags returns to earlier states and compares the endpoint with a fixed baseline on the same held-out tasks.
+[**Run a replay**](#quick-start) &nbsp;·&nbsp; [**Explore the report**](report.html) &nbsp;·&nbsp; [**Read the studies**](studies/README.md) &nbsp;·&nbsp; [**MIT license**](LICENSE)
 
-[Interactive demo](demo.html) · [Quick start](#quick-start) · [Trace format](docs/format.md) · [Evaluation protocol](docs/protocol.md) · [MIT license](LICENSE)
+## Same accuracy, different mistakes
 
-## Explore both outcomes
+In [E2.1](studies/e21/README.md), two selection rules finished at **99.13%** on the same recorded proposals. Accepting ties missed 33 fewer improvements and accepted 21 more regressions.
 
-Download [demo.html](demo.html) and open it locally in a browser. Select **Cycle** and press **Replay** to step through each comparison. Switch to **Positive gain** to see how a win can persist on new tasks. Both traces are built into the file and work offline.
+| Rule | Final accuracy | Missed gains ↓ | Regressions ↓ | Paired cases |
+|:---|---:|---:|---:|---:|
+| Require a win | 99.13% | 64 | **31** | 5,400 |
+| Accept a tie | 99.13% | **31** | 52 | 5,400 |
 
-## Why count returns?
+These are exploratory results on 30 synthetic Boolean tasks across three splits. The rows describe 900 decisions each. Late rounds often had only one eligible option. [Read the limitations](studies/e21/README.md#limits).
 
-In the [cycle example](examples/cycle.json), each round uses a different set of tasks. Both changes win locally.
+![Strict and tie policies converge after five rounds. Accepting ties misses fewer gains but accepts more regressions.](docs/assets/comparison.png)
 
-| Comparison | Current state | Challenger | Outcome |
-|---|---|---|---|
-| Round 1 | alpha · 1/3 | beta · 2/3 | Switch to beta |
-| Round 2 | beta · 1/3 | alpha · 2/3 | Return to alpha |
-| Fixed holdout | initial alpha · 2/4 | final alpha · 2/4 | **Gain of 0** |
+### Explore offline
 
-The accepted changes lead back to the starting state. Counting acceptances alone would miss this.
+Download either HTML file and open it in your browser. Both contain their own data and work without a server.
+
+| File | What you can do |
+|---|---|
+| [**Interactive report**](report.html) | Compare five policies by group and seed. Follow accuracy across five rounds and inspect costs. |
+| [**Step-by-step demo**](demo.html) | Watch two local wins return to the starting point. Switch examples to see a lasting gain. |
 
 ## Quick start
 
@@ -59,22 +65,21 @@ The replay sums binary scores. The verifier counts paired wins and losses. Both 
 
 **What MATCH means.** The calculations agree with the supplied trace. They cannot establish that the holdout stayed unseen during selection, that the data are authentic or that a measured gain generalizes. Both examples are synthetic.
 
-## Case study · A perfect candidate lost a tie
+## Research archive
 
-In [E1](studies/e1/README.md), two AI agents proposed short programs on a synthetic task. Both last proposals solved all 64 inputs. One was discarded after a 6–6 tie, leaving the selected program at 17/22 on a separate holdout. The other reached 22/22. The original run stopped on a syntax error. These numbers come from the corrected exploratory continuation.
+| Study | Finding |
+|---|---|
+| [E1 · A perfect candidate lost a tie](studies/e1/README.md) | A 6–6 tie hid a gain of five holdout hits. The original run stopped on a syntax error. The continuation was exploratory. |
+| [E2 · A ceiling effect](studies/e2/README.md) | The initial programs already solved 29 of 30 functions exactly. |
+| [E3 · Policy replay](studies/e2/README.md#policy-replay) | Four methods reached the same endpoint at different costs. |
+| [E2.1 · A harder comparison](studies/e21/README.md) | Accepting ties improved intermediate scores, with no advantage after round five. |
 
-Replay the saved proposals offline, including the rejected ones.
+Reproduce the recorded decisions and run the test suite from the repository root.
 
 ```sh
 python -B studies/e1/reproduce.py
-```
-
-## Tests
-
-```sh
+python -B studies/reproduce.py
 python -B -m unittest discover -s tests -v
 ```
 
-The suite checks the published examples, ties, losses, cycles, panel overlap, duplicate keys and altered reports. It compares both scoring methods on all 192 valid cases in a [small two-state design](docs/format.md#small-exhaustive-check).
-
-[Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Test workflow](.github/workflows/tests.yml)
+[Scoring protocol](docs/protocol.md) · [Study methods](studies/README.md) · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Test workflow](.github/workflows/tests.yml)

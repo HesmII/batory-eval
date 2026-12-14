@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Batory Replay • Selection studies</title>
+<style>
+:root{--ink:#112b40;--slate:#4a6474;--line:#d5e0e5;--green:#00695d;--rust:#ac411e;--paper:#f0f5f7;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1140px,94%);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header,.flex,.bar,nav,footer,.keys,.selectors,.brand,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.flex,.bar,footer,.controls{justify-content:space-between}
+header{padding:21px 0}.brand{font-size:21px;font-weight:700;letter-spacing:-.7px;gap:8px}.brand svg{width:32px}
+.code,label,footer,.tag,.bar small{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.code,label,footer,.bar small{color:var(--slate)}
+.hero{border-radius:20px;position:relative;overflow:hidden;background:#081e2e;color:white;isolation:isolate;padding:32px 38px}
+.hero>svg{position:absolute;height:100%;width:auto;right:0;top:0;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081e2e 0%,#081e2efd 34%,#081e2e00 73%);z-index:-1}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4.2vw,55px);line-height:1.04;letter-spacing:-.05em;margin:12px 0 15px}
+.hero p{max-width:53ch;color:#dcf0f7}.tag{color:#99edda;letter-spacing:.12em}
+nav{background:#dce7eb;border-radius:12px;padding:4px;gap:2px}
+button,select{cursor:pointer;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;border:0;color:var(--ink);background:none;padding:10px 15px;border-radius:9px}
+nav button[aria-pressed=true]{color:white;background:#143d52;box-shadow:0 2px 6px #143d5224}
+button:hover{background:#e8f4f4}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d87c0c;outline-offset:3px}
+.controls{margin:18px 0 16px}.selectors{gap:15px}.selectors label{display:flex;gap:8px;align-items:center}
+select{border:1px solid #bdcdd5;background:white;padding:9px 10px}
+section,article,.metrics{background:white;border:1px solid var(--line);border-radius:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0}
+.metrics div{padding:0 24px;border-left:1px solid var(--line)}.metrics div:first-child{border:0}
+.metrics strong{display:block;font-size:32px;letter-spacing:-1.3px;line-height:1.2;margin:5px 0}
+small{font-size:14px;color:var(--slate)}
+.grid{display:grid;grid-template-columns:1.26fr 1fr;gap:16px;margin:16px 0}
+article,section{padding:22px 24px;min-width:0}h2{font-size:21px;letter-spacing:-.6px}
+article p,section p,details{font-size:15px;color:var(--slate);margin-top:7px}
+.keys{gap:18px;margin:12px 0 0;font-size:14px;font-weight:600}
+.keys span:before{content:"";display:inline-block;width:21px;vertical-align:middle;border-top:3px solid var(--green);margin-right:7px}
+.keys span+span:before{border-color:var(--rust);border-top-style:dashed}
+#plot svg{width:100%;height:auto;display:block}
+#plot{padding-top:6px}.note{border-top:1px solid var(--line);padding-top:12px;color:var(--ink);font-size:14px}
+.bar{margin:14px 0 5px;gap:3px;font-size:14px;font-weight:600}
+.bar b{font:600 14px var(--mono)}
+.tracks{display:grid;gap:3px}.tracks div{height:8px;border-radius:3px;background:#eff4f5;overflow:hidden}
+.tracks i{display:block;height:100%;background:var(--green);border-radius:3px}
+.tracks div+div i{background:repeating-linear-gradient(110deg,#b34c29 0 6px,#de8963 6px 8px)}
+#comparison{margin-top:17px}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;margin:16px 0 10px;white-space:nowrap;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px 10px}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--slate);background:#f3f7f8}
+tr.mark{background:#e8f7f1}tr.base{background:#f7fafb}
+#status{font-size:14px;color:var(--slate);margin:12px 2px 0}
+details{margin:18px 2px;max-width:88ch}details p{margin:8px 0}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+footer{padding:16px 0 25px;border-top:1px solid var(--line);font-size:11px}
+@media(max-width:980px){.hero>svg{right:-75px}.hero:after{background:linear-gradient(90deg,#081e2e 38%,#081e2ebd 58%,transparent 84%)}.hero p{max-width:50%}.grid{grid-template-columns:1fr}.metrics div{padding:0 14px}}
+@media(max-width:720px){body{width:94%}header{padding:16px 0}.brand{font-size:18px}.code,label,.tag{font-size:11px}
+.hero{padding:22px 18px 134px}.hero p{max-width:100%;font-size:15px}.hero>svg{width:175%;height:auto;bottom:-4%;top:auto;right:-6%}
+.hero:after{background:linear-gradient(#081e2e 0%,#081e2e 49%,transparent 85%)}.metrics{grid-template-columns:repeat(2,1fr);gap:18px 0}
+.metrics div:nth-child(3){border:0}.metrics strong{font-size:27px}.metrics small{font-size:13px}
+article,section{padding:17px 14px}nav{width:100%}nav button{flex:1;padding:10px 4px;font-size:13px}
+.selectors{gap:6px;justify-content:space-between;width:100%}.selectors label{align-items:flex-start;flex-direction:column;gap:4px}
+select{font-size:13px;padding:9px 6px}h2{font-size:19px}.grid{gap:12px;margin:12px 0}.keys{gap:10px;font-size:12px}.bar{font-size:13px}
+th,td{padding:9px 7px}footer{gap:4px}header .code{font-size:10px;letter-spacing:0}}
+@media(max-width:400px){.hero{padding-bottom:110px}.metrics div{padding:0 10px}.hero:after{background:linear-gradient(#081e2e 57%,transparent 85%)}.hero>svg{bottom:0}.hero p{font-size:14px}.keys span:before{width:15px}}
+@media(max-width:800px){
+.table{overflow:visible}table,tbody{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:8px;margin:6px 0;padding:9px 5px;border:1px solid var(--line);gap:8px 0}
+tbody th,tbody td{border:0;padding:0 6px;text-align:left;white-space:normal;font-weight:600}
+tbody th{grid-column:span 2;align-self:center;font-size:16px}
+td:before{display:block;content:attr(data-label);font-size:11px;color:var(--slate);line-height:1.3}
+td:last-child{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 8h19a8 8 0 0 1 0 16H11" stroke="#00695d" stroke-width="4" fill="none"/><circle cx="7" cy="8" r="6" fill="#112b40"/><path d="M14 16 2 24l12 8Z" fill="#00695d"/></svg>Batory Replay</div><span class="code">Winter 2026 · v0.2.0</span></header>
+<div class="hero">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 408" width="1400" height="408" aria-hidden="true">
+<title id="name">Batory Replay · Winter 2026 · Compare selection policies on the same proposals</title>
+<defs>
+<linearGradient id="sky" x2="95%" y2="35%"><stop stop-color="#081e2e"/><stop offset=".48" stop-color="#0b293f"/><stop offset="1" stop-color="#246374"/></linearGradient>
+<linearGradient id="ridge" x2="0" y2="100%"><stop stop-color="#c1ebe8"/><stop offset=".95" stop-color="#44869a"/></linearGradient>
+<linearGradient id="glow" x2=".8" y2="1"><stop stop-color="#95edcd" stop-opacity="0"/><stop offset=".65" stop-color="#95edcd" stop-opacity=".16"/><stop offset="1" stop-color="#95edcd" stop-opacity=".5"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fff5ce" stop-opacity=".4"/><stop offset="1" stop-color="#f9da97" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0 -13 Q1 -1 10 0 Q1 1 0 13 Q-1 1 -10 0 Q-1 -1 0 -13" fill="#ffe1a3"/>
+<path id="tree" d="M0 -100 L-13 -60 -7 -63 -19 -33 -11 -37 -23 -5 -3 -12 -3 8 3 8 3 -12 23 -5 11 -37 19 -33 7 -63 13 -60Z" fill="#081e2e"/>
+<clipPath id="bounds"><rect width="1400" height="408" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#bounds)">
+<rect width="1400" height="408" fill="url(#sky)"/>
+<path d="M630 230Q780 16 1030 32T1430 -110L1420 5Q1260 86 1004 84T630 230" fill="url(#glow)"/>
+<path d="M608 226Q812 -6 1090 64T1450 -98L1450 6Q1300 178 1075 105T608 226" fill="url(#glow)" opacity=".6"/>
+<g fill="#e1fff6"><circle cx="553" cy="103" r="1.2" opacity="0.44"/><circle cx="811" cy="146" r="1.1" opacity="0.52"/><circle cx="1056" cy="111" r="1.9" opacity="0.27"/><circle cx="1309" cy="123" r="1.9" opacity="0.29"/><circle cx="901" cy="2" r="1.9" opacity="0.30"/><circle cx="748" cy="126" r="0.9" opacity="0.77"/><circle cx="1262" cy="7" r="1.9" opacity="0.69"/><circle cx="1098" cy="39" r="1.9" opacity="0.22"/><circle cx="1068" cy="133" r="1.7" opacity="0.45"/><circle cx="852" cy="180" r="1.2" opacity="0.80"/><circle cx="1045" cy="42" r="1.3" opacity="0.60"/><circle cx="1172" cy="100" r="2.0" opacity="0.85"/><circle cx="1076" cy="152" r="1.5" opacity="0.77"/><circle cx="1361" cy="116" r="1.2" opacity="0.28"/><circle cx="741" cy="234" r="1.3" opacity="0.69"/><circle cx="1151" cy="64" r="1.8" opacity="0.73"/><circle cx="1200" cy="34" r="0.6" opacity="0.54"/><circle cx="1031" cy="199" r="1.7" opacity="0.35"/><circle cx="833" cy="72" r="0.7" opacity="0.63"/><circle cx="1322" cy="139" r="1.6" opacity="0.31"/><circle cx="1116" cy="4" r="0.8" opacity="0.34"/><circle cx="955" cy="36" r="1.8" opacity="0.66"/><circle cx="1209" cy="103" r="0.8" opacity="0.75"/><circle cx="756" cy="164" r="0.7" opacity="0.76"/><circle cx="653" cy="7" r="1.0" opacity="0.50"/><circle cx="622" cy="227" r="1.0" opacity="0.72"/><circle cx="637" cy="123" r="1.6" opacity="0.86"/><circle cx="1361" cy="216" r="1.3" opacity="0.62"/><circle cx="1254" cy="66" r="1.0" opacity="0.38"/><circle cx="942" cy="44" r="1.2" opacity="0.91"/><circle cx="1033" cy="87" r="0.8" opacity="0.90"/><circle cx="975" cy="128" r="1.6" opacity="0.77"/><circle cx="1161" cy="38" r="1.7" opacity="0.88"/><circle cx="1203" cy="97" r="1.8" opacity="0.63"/><circle cx="883" cy="163" r="1.4" opacity="0.64"/><circle cx="1162" cy="134" r="1.2" opacity="0.86"/><circle cx="945" cy="197" r="1.2" opacity="0.82"/><circle cx="1036" cy="2" r="1.2" opacity="0.76"/><circle cx="782" cy="25" r="1.7" opacity="0.24"/><circle cx="1005" cy="152" r="0.6" opacity="0.21"/><circle cx="1308" cy="68" r="0.8" opacity="0.54"/><circle cx="629" cy="132" r="1.6" opacity="0.58"/><circle cx="941" cy="103" r="0.9" opacity="0.41"/><circle cx="583" cy="100" r="1.7" opacity="0.80"/><circle cx="1340" cy="197" r="0.8" opacity="0.23"/><circle cx="1105" cy="202" r="0.9" opacity="0.41"/><circle cx="1213" cy="39" r="1.6" opacity="0.48"/><circle cx="1218" cy="142" r="0.9" opacity="0.79"/><circle cx="1180" cy="159" r="1.3" opacity="0.73"/><circle cx="1373" cy="95" r="1.7" opacity="0.53"/><circle cx="877" cy="134" r="2.0" opacity="0.33"/><circle cx="1258" cy="29" r="0.7" opacity="0.31"/><circle cx="920" cy="211" r="1.2" opacity="0.73"/><circle cx="596" cy="79" r="1.8" opacity="0.78"/><circle cx="618" cy="61" r="0.5" opacity="0.54"/><circle cx="916" cy="64" r="0.7" opacity="0.55"/><circle cx="1343" cy="42" r="0.6" opacity="0.69"/><circle cx="572" cy="96" r="1.3" opacity="0.91"/><circle cx="1122" cy="101" r="0.6" opacity="0.80"/><circle cx="778" cy="94" r="1.2" opacity="0.37"/><circle cx="1109" cy="222" r="1.7" opacity="0.49"/><circle cx="1199" cy="168" r="1.5" opacity="0.25"/><circle cx="985" cy="236" r="0.8" opacity="0.45"/><circle cx="868" cy="92" r="1.7" opacity="0.44"/><circle cx="1265" cy="24" r="0.9" opacity="0.24"/><circle cx="707" cy="6" r="2.0" opacity="0.88"/><circle cx="1157" cy="39" r="1.4" opacity="0.56"/><circle cx="1131" cy="7" r="0.9" opacity="0.55"/><circle cx="912" cy="63" r="1.5" opacity="0.25"/><circle cx="1181" cy="117" r="0.8" opacity="0.44"/><circle cx="1253" cy="101" r="0.5" opacity="0.52"/><circle cx="905" cy="122" r="1.0" opacity="0.68"/><circle cx="1382" cy="38" r="1.8" opacity="0.68"/><circle cx="787" cy="132" r="1.0" opacity="0.73"/><circle cx="1210" cy="42" r="0.7" opacity="0.74"/><circle cx="743" cy="95" r="1.7" opacity="0.68"/><circle cx="607" cy="215" r="1.6" opacity="0.66"/><circle cx="1081" cy="218" r="0.7" opacity="0.71"/><circle cx="1034" cy="215" r="1.8" opacity="0.82"/><circle cx="1328" cy="52" r="1.6" opacity="0.45"/><circle cx="1375" cy="172" r="1.9" opacity="0.60"/><circle cx="1315" cy="158" r="1.2" opacity="0.88"/><circle cx="1027" cy="110" r="0.8" opacity="0.74"/><circle cx="1110" cy="172" r="0.6" opacity="0.66"/><circle cx="720" cy="143" r="1.4" opacity="0.41"/><circle cx="935" cy="155" r="1.9" opacity="0.83"/><circle cx="1148" cy="151" r="0.7" opacity="0.63"/><circle cx="1022" cy="11" r="0.8" opacity="0.62"/><circle cx="163" cy="306" r="1.6" opacity="0.77"/><circle cx="12" cy="164" r="1.7" opacity="0.50"/><circle cx="325" cy="321" r="0.8" opacity="0.49"/><circle cx="755" cy="334" r="0.9" opacity="0.42"/><circle cx="662" cy="378" r="1.0" opacity="0.35"/><circle cx="681" cy="241" r="1.8" opacity="0.50"/><circle cx="1064" cy="276" r="1.6" opacity="0.85"/><circle cx="965" cy="4" r="0.9" opacity="0.74"/><circle cx="1303" cy="252" r="1.7" opacity="0.38"/><circle cx="1071" cy="72" r="0.7" opacity="0.88"/><circle cx="899" cy="182" r="1.5" opacity="0.72"/><circle cx="194" cy="271" r="1.1" opacity="0.48"/><circle cx="1170" cy="39" r="1.5" opacity="0.45"/><circle cx="863" cy="225" r="0.5" opacity="0.50"/><circle cx="372" cy="105" r="1.5" opacity="0.62"/><circle cx="974" cy="140" r="0.9" opacity="0.64"/><circle cx="866" cy="253" r="2.0" opacity="0.30"/></g>
+<circle cx="1195" cy="111" r="115" fill="url(#halo)"/><circle cx="1195" cy="111" r="37" fill="#fff1cd"/>
+<path fill="#55899b" d="M614 362L804 242 869 256 981 184 1043 219 1122 181 1200 219 1332 127 1410 166V420H614Z"/>
+<path fill="#85baca" d="M950 342L1100 255 1187 232 1332 127 1420 178V420H950Z"/>
+<path fill="#dcf4ef" d="M1190 230L1332 127 1410 172 1350 158 1342 174 1327 151 1300 185 1289 172Z"/>
+<path fill="url(#ridge)" d="M600 399L761 293 839 263 893 207 944 239 1065 124 1137 194 1177 206 1308 340 1420 312V420H600Z"/>
+<path fill="#37758b" d="M1065 124L1137 194 1177 206 1308 340 1160 301 1134 253 1109 241 1083 193 1087 228 1048 285 1060 208 1034 230Z"/>
+<path fill="#e0f6f1" d="M944 239L1065 124 1137 194 1177 206 1205 238 1155 209 1146 224 1107 182 1098 183 1065 148 1052 184 1026 200 1028 183 991 227 979 218Z"/>
+<path fill="#d2eeee" d="M839 263L893 207 944 239 914 232 908 241 893 223 858 258 861 246Z"/>
+<path fill="#24566e" d="M456 428L696 349 811 346 952 308 998 317 1156 235 1279 318 1400 230V426Z"/>
+<path fill="#143a52" d="M570 420L786 342 889 346 1056 294 1160 327 1239 286 1298 298 1400 246V420Z"/>
+<use xlink:href="#tree" transform="translate(580 392) scale(0.65)"/><use xlink:href="#tree" transform="translate(597 395) scale(0.67)"/><use xlink:href="#tree" transform="translate(613 398) scale(0.63)"/><use xlink:href="#tree" transform="translate(630 400) scale(0.4)"/><use xlink:href="#tree" transform="translate(646 402) scale(0.54)"/><use xlink:href="#tree" transform="translate(663 403) scale(0.64)"/><use xlink:href="#tree" transform="translate(679 404) scale(0.66)"/><use xlink:href="#tree" transform="translate(696 405) scale(0.74)"/><use xlink:href="#tree" transform="translate(712 405) scale(0.76)"/><use xlink:href="#tree" transform="translate(729 405) scale(0.71)"/><use xlink:href="#tree" transform="translate(745 404) scale(0.41)"/><use xlink:href="#tree" transform="translate(762 402) scale(0.49)"/><use xlink:href="#tree" transform="translate(778 401) scale(0.49)"/><use xlink:href="#tree" transform="translate(795 398) scale(0.69)"/><use xlink:href="#tree" transform="translate(811 396) scale(0.28)"/><use xlink:href="#tree" transform="translate(828 393) scale(0.58)"/><use xlink:href="#tree" transform="translate(844 391) scale(0.64)"/><use xlink:href="#tree" transform="translate(861 388) scale(0.49)"/><use xlink:href="#tree" transform="translate(877 385) scale(0.56)"/><use xlink:href="#tree" transform="translate(894 383) scale(0.48)"/><use xlink:href="#tree" transform="translate(910 380) scale(0.39)"/><use xlink:href="#tree" transform="translate(927 378) scale(0.73)"/><use xlink:href="#tree" transform="translate(943 377) scale(0.56)"/><use xlink:href="#tree" transform="translate(960 376) scale(0.59)"/><use xlink:href="#tree" transform="translate(976 375) scale(0.72)"/><use xlink:href="#tree" transform="translate(993 375) scale(0.71)"/><use xlink:href="#tree" transform="translate(1009 375) scale(0.54)"/><use xlink:href="#tree" transform="translate(1026 376) scale(0.56)"/><use xlink:href="#tree" transform="translate(1042 377) scale(0.43)"/><use xlink:href="#tree" transform="translate(1059 379) scale(0.3)"/><use xlink:href="#tree" transform="translate(1075 381) scale(0.54)"/><use xlink:href="#tree" transform="translate(1092 384) scale(0.36)"/><use xlink:href="#tree" transform="translate(1108 386) scale(0.33)"/><use xlink:href="#tree" transform="translate(1125 389) scale(0.25)"/><use xlink:href="#tree" transform="translate(1141 392) scale(0.53)"/><use xlink:href="#tree" transform="translate(1158 392) scale(0.6)"/><use xlink:href="#tree" transform="translate(1174 389) scale(0.72)"/><use xlink:href="#tree" transform="translate(1191 386) scale(0.38)"/><use xlink:href="#tree" transform="translate(1207 383) scale(0.42)"/><use xlink:href="#tree" transform="translate(1224 379) scale(0.72)"/><use xlink:href="#tree" transform="translate(1240 375) scale(0.71)"/><use xlink:href="#tree" transform="translate(1257 371) scale(0.28)"/><use xlink:href="#tree" transform="translate(1273 366) scale(0.57)"/><use xlink:href="#tree" transform="translate(1290 360) scale(0.45)"/><use xlink:href="#tree" transform="translate(1306 354) scale(0.6)"/><use xlink:href="#tree" transform="translate(1323 347) scale(0.59)"/><use xlink:href="#tree" transform="translate(1339 341) scale(0.28)"/><use xlink:href="#tree" transform="translate(1356 333) scale(0.35)"/><use xlink:href="#tree" transform="translate(1372 326) scale(0.54)"/><use xlink:href="#tree" transform="translate(1389 318) scale(0.73)"/><use xlink:href="#tree" transform="translate(1405 310) scale(0.47)"/><use xlink:href="#tree" transform="translate(1422 302) scale(0.69)"/>
+<path fill="#081e2e" d="M504 418Q685 365 842 375T1136 370T1408 300V420Z"/>
+<g stroke="#ffda91" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="3 7"><path d="M651 320L769 244 839 263 893 183 956 207 1065 98"/></g>
+<g fill="#ffda91" stroke="#102c42" stroke-width="3"><circle cx="651" cy="320" r="6"/><circle cx="769" cy="244" r="6"/><circle cx="839" cy="263" r="6"/><circle cx="893" cy="183" r="6"/><circle cx="956" cy="207" r="6"/></g>
+<use xlink:href="#star" transform="translate(1065 98) scale(1.7)"/><use xlink:href="#star" x="763" y="103"/><use xlink:href="#star" x="1299" y="64"/>
+</g></svg>
+<div class="tag">Selection studies &nbsp; / &nbsp; Field notes</div>
+<h1>What did each<br>decision cost?</h1>
+<p>Follow the same proposals through five selection rules. Compare what each kept, what it missed and where it ended.</p>
+</div>
+<noscript>Enable JavaScript for the charts. The full results are also in the Markdown study notes.</noscript>
+<div class="controls">
+<nav aria-label="Study"><button id="hard" aria-pressed="true">E2.1 · Multi-stage</button><button id="easy" aria-pressed="false">E2 &amp; E3 · Basic</button></nav>
+<div class="selectors">
+<label>Group<select id="arm"><option value="all">Both groups</option><option value="F">F · Feedback</option><option value="C">C · Control</option></select></label>
+<label>Seed<select id="seed"></select></label>
+<label>Compare to strict<select id="method"><option value="tie">Accept ties</option><option value="adaptive">Extra panel</option><option value="multi">Two panels</option><option value="sign">Sign test</option></select></label>
+</div></div>
+<div class="metrics" aria-live="polite" id="metrics"></div>
+<div id="status"></div>
+<div class="grid">
+<article><h2>Accuracy by round</h2><p>Share of held-out inputs solved by the selected state.</p><div class="keys"><span>Strict</span><span class="alt"></span></div>
+<div id="plot"></div><p class="note" id="takeaway"></p></article>
+<article><h2>Decision trade-offs</h2><p>Bars share a scale within each pair.</p><div class="keys"><span>Strict</span><span class="alt"></span></div><div id="comparison"></div></article>
+</div>
+<section><div class="flex"><h2>All five policies</h2><span class="code" id="scope"></span></div>
+<div class="table" tabindex="0" role="region" aria-label="Scrollable comparison of five policies">
+<table><thead><tr><th>Policy</th><th>Final accuracy</th><th>Missed gains</th><th>Regressions</th><th>Switches</th><th>Returns</th><th>Paired cases</th></tr></thead><tbody id="matrix"></tbody></table>
+</div><p id="context"></p></section>
+<details><summary>Definitions and limits</summary>
+<p><b>Strict</b> requires a win. <b>Accept ties</b> also takes equal scores. <b>Extra panel</b> breaks a tie with fresh cases. <b>Two panels</b> adds both scores. <b>Sign test</b> uses a one-sided paired threshold of 0.10.</p>
+<p>A missed gain is a rejected proposal with a higher holdout score than the incumbent. A regression is an accepted proposal with a lower holdout score. A switch changes state. A return revisits a previously held state after a switch.</p>
+<p>One paired case scores two states on one input. These counts exclude proposal generation, verification and holdout diagnostics. They do not measure API charges or token use.</p>
+<p>Only strict selection supplied feedback during the study. Replaying a different policy keeps proposals fixed. Scores come from synthetic tasks and repeated measurements on 30 functions. The groups share tasks. These results cannot establish generalization.</p>
+</details>
+<footer><span>Batory Replay · Offline research report</span><span>Recorded proposals · Synthetic tasks</span></footer>
+<script type="application/json" id="measurements">{"E2":{"groups":{"all-all":{"strict":{"cost":1200,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"tie":{"cost":1200,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"adaptive":{"cost":2392,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"multi":{"cost":2400,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"sign":{"cost":2400,"distinct":9,"ties":0,"changes":0,"cycles":0,"missed":9,"missed_ties":0,"regressions":0,"size":840,"path":[830,830,830,830,830,830]}},"all-142":{"strict":{"cost":1200,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"tie":{"cost":1200,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"adaptive":{"cost":2392,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"multi":{"cost":2400,"distinct":2,"ties":0,"changes":2,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":840,"path":[830,835,840,840,840,840]},"sign":{"cost":2400,"distinct":9,"ties":0,"changes":0,"cycles":0,"missed":9,"missed_ties":0,"regressions":0,"size":840,"path":[830,830,830,830,830,830]}},"F-all":{"strict":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"tie":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"adaptive":{"cost":1196,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"multi":{"cost":1200,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"sign":{"cost":1200,"distinct":4,"ties":0,"changes":0,"cycles":0,"missed":4,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,415,415,415,415]}},"F-142":{"strict":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"tie":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"adaptive":{"cost":1196,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"multi":{"cost":1200,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,420,420,420,420]},"sign":{"cost":1200,"distinct":4,"ties":0,"changes":0,"cycles":0,"missed":4,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,415,415,415,415]}},"C-all":{"strict":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"tie":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"adaptive":{"cost":1196,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"multi":{"cost":1200,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"sign":{"cost":1200,"distinct":5,"ties":0,"changes":0,"cycles":0,"missed":5,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,415,415,415,415]}},"C-142":{"strict":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"tie":{"cost":600,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"adaptive":{"cost":1196,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"multi":{"cost":1200,"distinct":1,"ties":0,"changes":1,"cycles":0,"missed":0,"missed_ties":0,"regressions":0,"size":420,"path":[415,420,420,420,420,420]},"sign":{"cost":1200,"distinct":5,"ties":0,"changes":0,"cycles":0,"missed":5,"missed_ties":0,"regressions":0,"size":420,"path":[415,415,415,415,415,415]}}},"events":{"F":{"any":0,"repeated":0},"C":{"any":0,"repeated":0}},"tie_minus_strict_pp":[0.0,0.0,0.0]},"E2.1":{"groups":{"all-all":{"strict":{"cost":5400,"distinct":436,"ties":59,"changes":293,"cycles":0,"missed":64,"missed_ties":31,"regressions":31,"size":23040,"path":[12586,15194,19090,21422,22323,22840]},"tie":{"cost":5400,"distinct":414,"ties":59,"changes":327,"cycles":2,"missed":31,"missed_ties":0,"regressions":52,"size":23040,"path":[12586,15246,19405,21662,22454,22840]},"adaptive":{"cost":8622,"distinct":421,"ties":58,"changes":302,"cycles":0,"missed":45,"missed_ties":12,"regressions":37,"size":23040,"path":[12586,15330,19411,21550,22454,22840]},"multi":{"cost":10800,"distinct":423,"ties":63,"changes":297,"cycles":0,"missed":49,"missed_ties":13,"regressions":36,"size":23040,"path":[12586,15354,19497,21574,22474,22840]},"sign":{"cost":10800,"distinct":524,"ties":69,"changes":206,"cycles":0,"missed":208,"missed_ties":39,"regressions":6,"size":23040,"path":[12586,14796,18299,20408,21344,22071]}},"all-211":{"strict":{"cost":1800,"distinct":145,"ties":21,"changes":98,"cycles":0,"missed":21,"missed_ties":11,"regressions":5,"size":7680,"path":[4204,5130,6331,7132,7370,7578]},"tie":{"cost":1800,"distinct":134,"ties":22,"changes":108,"cycles":0,"missed":10,"missed_ties":0,"regressions":15,"size":7680,"path":[4204,5072,6605,7243,7370,7578]},"adaptive":{"cost":2886,"distinct":140,"ties":21,"changes":102,"cycles":0,"missed":16,"missed_ties":6,"regressions":9,"size":7680,"path":[4204,5108,6494,7132,7370,7578]},"multi":{"cost":3600,"distinct":140,"ties":22,"changes":104,"cycles":0,"missed":18,"missed_ties":7,"regressions":13,"size":7680,"path":[4204,5084,6533,7118,7370,7578]},"sign":{"cost":3600,"distinct":184,"ties":20,"changes":75,"cycles":0,"missed":78,"missed_ties":10,"regressions":1,"size":7680,"path":[4204,4848,5946,6563,7121,7368]}},"all-307":{"strict":{"cost":1800,"distinct":133,"ties":23,"changes":91,"cycles":0,"missed":20,"missed_ties":13,"regressions":13,"size":7680,"path":[4076,5064,6709,7476,7586,7620]},"tie":{"cost":1800,"distinct":129,"ties":22,"changes":106,"cycles":2,"missed":6,"missed_ties":0,"regressions":21,"size":7680,"path":[4076,5174,6769,7551,7620,7620]},"adaptive":{"cost":2970,"distinct":127,"ties":22,"changes":94,"cycles":0,"missed":11,"missed_ties":4,"regressions":15,"size":7680,"path":[4076,5222,6841,7551,7620,7620]},"multi":{"cost":3600,"distinct":126,"ties":23,"changes":89,"cycles":0,"missed":15,"missed_ties":4,"regressions":13,"size":7680,"path":[4076,5220,6765,7551,7620,7620]},"sign":{"cost":3600,"distinct":152,"ties":29,"changes":65,"cycles":0,"missed":54,"missed_ties":18,"regressions":2,"size":7680,"path":[4076,5050,6502,7182,7344,7443]}},"all-419":{"strict":{"cost":1800,"distinct":158,"ties":15,"changes":104,"cycles":0,"missed":23,"missed_ties":7,"regressions":13,"size":7680,"path":[4306,5000,6050,6814,7367,7642]},"tie":{"cost":1800,"distinct":151,"ties":15,"changes":113,"cycles":0,"missed":15,"missed_ties":0,"regressions":16,"size":7680,"path":[4306,5000,6031,6868,7464,7642]},"adaptive":{"cost":2766,"distinct":154,"ties":15,"changes":106,"cycles":0,"missed":18,"missed_ties":2,"regressions":13,"size":7680,"path":[4306,5000,6076,6867,7464,7642]},"multi":{"cost":3600,"distinct":157,"ties":18,"changes":104,"cycles":0,"missed":16,"missed_ties":2,"regressions":10,"size":7680,"path":[4306,5050,6199,6905,7484,7642]},"sign":{"cost":3600,"distinct":188,"ties":20,"changes":66,"cycles":0,"missed":76,"missed_ties":11,"regressions":3,"size":7680,"path":[4306,4898,5851,6663,6879,7260]}},"F-all":{"strict":{"cost":2700,"distinct":212,"ties":28,"changes":147,"cycles":0,"missed":30,"missed_ties":14,"regressions":15,"size":11520,"path":[6293,7590,9631,11069,11426,11520]},"tie":{"cost":2700,"distinct":204,"ties":28,"changes":165,"cycles":1,"missed":16,"missed_ties":0,"regressions":27,"size":11520,"path":[6293,7616,9765,11139,11460,11520]},"adaptive":{"cost":4332,"distinct":205,"ties":27,"changes":151,"cycles":0,"missed":21,"missed_ties":5,"regressions":18,"size":11520,"path":[6293,7658,9797,11113,11460,11520]},"multi":{"cost":5400,"distinct":205,"ties":30,"changes":149,"cycles":0,"missed":22,"missed_ties":6,"regressions":17,"size":11520,"path":[6293,7670,9858,11115,11460,11520]},"sign":{"cost":5400,"distinct":250,"ties":32,"changes":104,"cycles":0,"missed":97,"missed_ties":18,"regressions":3,"size":11520,"path":[6293,7391,9222,10560,10997,11152]}},"F-211":{"strict":{"cost":900,"distinct":71,"ties":9,"changes":50,"cycles":0,"missed":9,"missed_ties":4,"regressions":3,"size":3840,"path":[2102,2558,3203,3679,3780,3840]},"tie":{"cost":900,"distinct":67,"ties":10,"changes":55,"cycles":0,"missed":5,"missed_ties":0,"regressions":8,"size":3840,"path":[2102,2529,3308,3716,3780,3840]},"adaptive":{"cost":1440,"distinct":69,"ties":9,"changes":52,"cycles":0,"missed":7,"missed_ties":2,"regressions":5,"size":3840,"path":[2102,2547,3271,3679,3780,3840]},"multi":{"cost":1800,"distinct":69,"ties":10,"changes":53,"cycles":0,"missed":8,"missed_ties":3,"regressions":7,"size":3840,"path":[2102,2535,3291,3665,3780,3840]},"sign":{"cost":1800,"distinct":90,"ties":9,"changes":38,"cycles":0,"missed":38,"missed_ties":4,"regressions":1,"size":3840,"path":[2102,2417,2977,3389,3652,3735]}},"F-307":{"strict":{"cost":900,"distinct":65,"ties":12,"changes":46,"cycles":0,"missed":10,"missed_ties":7,"regressions":6,"size":3840,"path":[2038,2532,3425,3806,3806,3840]},"tie":{"cost":900,"distinct":62,"ties":11,"changes":53,"cycles":1,"missed":3,"missed_ties":0,"regressions":10,"size":3840,"path":[2038,2587,3469,3806,3840,3840]},"adaptive":{"cost":1500,"distinct":61,"ties":11,"changes":47,"cycles":0,"missed":5,"missed_ties":2,"regressions":7,"size":3840,"path":[2038,2611,3510,3806,3840,3840]},"multi":{"cost":1800,"distinct":61,"ties":12,"changes":45,"cycles":0,"missed":7,"missed_ties":2,"regressions":6,"size":3840,"path":[2038,2610,3472,3806,3840,3840]},"sign":{"cost":1800,"distinct":72,"ties":14,"changes":33,"cycles":0,"missed":25,"missed_ties":9,"regressions":1,"size":3840,"path":[2038,2525,3315,3638,3736,3769]}},"F-419":{"strict":{"cost":900,"distinct":76,"ties":7,"changes":51,"cycles":0,"missed":11,"missed_ties":3,"regressions":6,"size":3840,"path":[2153,2500,3003,3584,3840,3840]},"tie":{"cost":900,"distinct":75,"ties":7,"changes":57,"cycles":0,"missed":8,"missed_ties":0,"regressions":9,"size":3840,"path":[2153,2500,2988,3617,3840,3840]},"adaptive":{"cost":1392,"distinct":75,"ties":7,"changes":52,"cycles":0,"missed":9,"missed_ties":1,"regressions":6,"size":3840,"path":[2153,2500,3016,3628,3840,3840]},"multi":{"cost":1800,"distinct":75,"ties":8,"changes":51,"cycles":0,"missed":7,"missed_ties":1,"regressions":4,"size":3840,"path":[2153,2525,3095,3644,3840,3840]},"sign":{"cost":1800,"distinct":88,"ties":9,"changes":33,"cycles":0,"missed":34,"missed_ties":5,"regressions":1,"size":3840,"path":[2153,2449,2930,3533,3609,3648]}},"C-all":{"strict":{"cost":2700,"distinct":224,"ties":31,"changes":146,"cycles":0,"missed":34,"missed_ties":17,"regressions":16,"size":11520,"path":[6293,7604,9459,10353,10897,11320]},"tie":{"cost":2700,"distinct":210,"ties":31,"changes":162,"cycles":1,"missed":15,"missed_ties":0,"regressions":25,"size":11520,"path":[6293,7630,9640,10523,10994,11320]},"adaptive":{"cost":4290,"distinct":216,"ties":31,"changes":151,"cycles":0,"missed":24,"missed_ties":7,"regressions":19,"size":11520,"path":[6293,7672,9614,10437,10994,11320]},"multi":{"cost":5400,"distinct":218,"ties":33,"changes":148,"cycles":0,"missed":27,"missed_ties":7,"regressions":19,"size":11520,"path":[6293,7684,9639,10459,11014,11320]},"sign":{"cost":5400,"distinct":274,"ties":37,"changes":102,"cycles":0,"missed":111,"missed_ties":21,"regressions":3,"size":11520,"path":[6293,7405,9077,9848,10347,10919]}},"C-211":{"strict":{"cost":900,"distinct":74,"ties":12,"changes":48,"cycles":0,"missed":12,"missed_ties":7,"regressions":2,"size":3840,"path":[2102,2572,3128,3453,3590,3738]},"tie":{"cost":900,"distinct":67,"ties":12,"changes":53,"cycles":0,"missed":5,"missed_ties":0,"regressions":7,"size":3840,"path":[2102,2543,3297,3527,3590,3738]},"adaptive":{"cost":1446,"distinct":71,"ties":12,"changes":50,"cycles":0,"missed":9,"missed_ties":4,"regressions":4,"size":3840,"path":[2102,2561,3223,3453,3590,3738]},"multi":{"cost":1800,"distinct":71,"ties":12,"changes":51,"cycles":0,"missed":10,"missed_ties":4,"regressions":6,"size":3840,"path":[2102,2549,3242,3453,3590,3738]},"sign":{"cost":1800,"distinct":94,"ties":11,"changes":37,"cycles":0,"missed":40,"missed_ties":6,"regressions":0,"size":3840,"path":[2102,2431,2969,3174,3469,3633]}},"C-307":{"strict":{"cost":900,"distinct":68,"ties":11,"changes":45,"cycles":0,"missed":10,"missed_ties":6,"regressions":7,"size":3840,"path":[2038,2532,3284,3670,3780,3780]},"tie":{"cost":900,"distinct":67,"ties":11,"changes":53,"cycles":1,"missed":3,"missed_ties":0,"regressions":11,"size":3840,"path":[2038,2587,3300,3745,3780,3780]},"adaptive":{"cost":1470,"distinct":66,"ties":11,"changes":47,"cycles":0,"missed":6,"missed_ties":2,"regressions":8,"size":3840,"path":[2038,2611,3331,3745,3780,3780]},"multi":{"cost":1800,"distinct":65,"ties":11,"changes":44,"cycles":0,"missed":8,"missed_ties":2,"regressions":7,"size":3840,"path":[2038,2610,3293,3745,3780,3780]},"sign":{"cost":1800,"distinct":80,"ties":15,"changes":32,"cycles":0,"missed":29,"missed_ties":9,"regressions":1,"size":3840,"path":[2038,2525,3187,3544,3608,3674]}},"C-419":{"strict":{"cost":900,"distinct":82,"ties":8,"changes":53,"cycles":0,"missed":12,"missed_ties":4,"regressions":7,"size":3840,"path":[2153,2500,3047,3230,3527,3802]},"tie":{"cost":900,"distinct":76,"ties":8,"changes":56,"cycles":0,"missed":7,"missed_ties":0,"regressions":7,"size":3840,"path":[2153,2500,3043,3251,3624,3802]},"adaptive":{"cost":1374,"distinct":79,"ties":8,"changes":54,"cycles":0,"missed":9,"missed_ties":1,"regressions":7,"size":3840,"path":[2153,2500,3060,3239,3624,3802]},"multi":{"cost":1800,"distinct":82,"ties":10,"changes":53,"cycles":0,"missed":9,"missed_ties":1,"regressions":6,"size":3840,"path":[2153,2525,3104,3261,3644,3802]},"sign":{"cost":1800,"distinct":100,"ties":11,"changes":33,"cycles":0,"missed":42,"missed_ties":6,"regressions":2,"size":3840,"path":[2153,2449,2921,3130,3270,3612]}}},"events":{"F":{"any":11,"repeated":1},"C":{"any":12,"repeated":3}},"tie_minus_strict_pp":[0.0,0.0,0.0]}}</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("measurements").textContent);
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const percent = n => n.toFixed(2) + "%";
+const delta = n => (n > 0 ? "+" : "") + n.toFixed(2);
+const labels = {strict:"Strict",tie:"Accept ties",adaptive:"Extra panel",multi:"Two panels",sign:"Sign test"};
+const make = (tag, text="") => {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  return item;
+};
+let study = "E2.1";
+function toggle(id) {
+  study = id;
+  $("hard").setAttribute("aria-pressed", String(id === "E2.1"));
+  $("easy").setAttribute("aria-pressed", String(id === "E2"));
+  const seeds = id === "E2" ? ["142"] : ["all","211","307","419"];
+  $("seed").replaceChildren(...seeds.map(s => new Option(s === "all" ? "All seeds" : s,s)));
+  update();
+}
+function metric(title, value, note) {
+  const item = make("div");
+  const caption = make("span",title);
+  caption.className = "code";
+  item.append(caption, make("strong",value), make("small",note));
+  $("metrics").append(item);
+}
+function plot(a,b,name) {
+  const width = Math.max(275,Math.round($("plot").clientWidth));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 "+width+" 220");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Holdout percentages from start through round five. Strict "+a.map(percent).join(", ")+". "+name+" "+b.map(percent).join(", "));
+  const draw = (tag, attrs, text="") => {
+    const node = document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+    node.textContent = text;
+    svg.append(node);
+  };
+  const lower = study === "E2" ? 98 : 50;
+  const x = i => 49+(width-69)*i/5;
+  const y = n => 17+162*(100-n)/(100-lower);
+  for(let i=0;i<5;i++){
+    const v = lower+(100-lower)*i/4;
+    draw("line",{x1:49,x2:x(5),y1:y(v),y2:y(v),stroke:"#dce6e9"});
+    draw("text",{x:43,y:y(v)+4,fill:"#496479","text-anchor":"end","font-size":12},v+"%");
+  }
+  for(let i=0;i<=5;i++)draw("text",{x:x(i),y:204,fill:"#496479","text-anchor":"middle","font-size":12},i?"R"+i:"Start");
+  [a,b].forEach((line,n)=>{
+    const color=n?"#ac411e":"#00695d";
+    draw("polyline",{points:line.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:color,
+      "stroke-width":n?2.5:3.5,"stroke-dasharray":n?"7 5":"none","stroke-linejoin":"round"});
+    line.forEach((v,i)=>draw("circle",{cx:x(i),cy:y(v),r:n?3:6,fill:n?color:"#fff",stroke:color,"stroke-width":n?1:2}));
+  });
+  $("plot").replaceChildren(svg);
+}
+function pair(label,a,b) {
+  const title=make("div");
+  title.className="bar";
+  title.append(make("span",label),make("b",fmt(a)+" / "+fmt(b)));
+  const tracks=make("div");
+  tracks.className="tracks";
+  for(const value of [a,b]){
+    const track=make("div"), meter=make("i");
+    meter.style.width=100*value/Math.max(a,b,1)+"%";
+    track.append(meter);
+    tracks.append(track);
+  }
+  $("comparison").append(title,tracks);
+}
+function update(){
+  const arm=$("arm").value, seed=$("seed").value, method=$("method").value;
+  const group=data[study].groups[arm+"-"+seed], a=group.strict, b=group[method];
+  const path=o=>o.path.map(v=>100*v/o.size);
+  const pa=path(a),pb=path(b), name=labels[method];
+  $("metrics").replaceChildren();
+  metric("Start",percent(pa[0]),"Shared baseline");
+  metric("Strict",percent(pa[5]),fmt(a.path[5])+" / "+fmt(a.size)+" hits");
+  metric(name,percent(pb[5]),fmt(b.path[5])+" / "+fmt(b.size)+" hits");
+  metric("Difference",delta(pb[5]-pa[5]),"Percentage points");
+  $("status").textContent = study+"  ·  30 functions  ·  "+(arm==="all"?"Both groups":arm==="F"?"Explicit feedback":"Control")+"  ·  "+(seed==="all"?"3 splits":"Seed "+seed)+"  ·  "+fmt(b.size/(study==="E2"?14:128))+" trajectories per policy";
+  document.querySelectorAll(".alt").forEach(el=>el.textContent=name);
+  plot(pa,pb,name);
+  const gap = pb.map((v,i)=>v-pa[i]);
+  const peak = gap.reduce((ix,v,i)=>Math.abs(v)>Math.abs(gap[ix])?i:ix,0);
+  $("takeaway").textContent = peak===0?"These policies have identical accuracy at every recorded round. Their decision counts may still differ.":
+    "Largest gap at round "+peak+" · "+delta(gap[peak])+" points for "+name.toLowerCase()+". By round 5 the gap is "+delta(gap[5])+" points.";
+  $("comparison").replaceChildren();
+  for(const [key,title] of [["missed","Missed gains"],["regressions","Accepted regressions"],["changes","State changes"],["cost","Paired cases"]]) pair(title,a[key],b[key]);
+  $("scope").textContent=study+" / "+fmt(b.size)+" holdout observations";
+  $("matrix").replaceChildren();
+  for(const key of Object.keys(labels)){
+    const row=group[key], tr=make("tr");
+    tr.className=key===method?"mark":key==="strict"?"base":"";
+    tr.append(make("th",labels[key]),make("td",percent(path(row)[5])));
+    for(const k of ["missed","regressions","changes","cycles","cost"])tr.append(make("td",fmt(row[k])));
+    Array.from(tr.cells).forEach((cell,i)=>cell.dataset.label=document.querySelector("thead tr").cells[i].textContent);
+    $("matrix").append(tr);
+  }
+  $("context").textContent = "Strict selection saw "+a.ties+" ties between different programs. In "+a.missed_ties+" of those, the rejected proposal scored higher on the holdout. "+(study==="E2"?"The starting programs already solved 29 of 30 functions exactly.":"Across the full study, 74 of 90 rows per group had only one eligible option by the last round.");
+}
+$("hard").onclick=()=>toggle("E2.1");
+$("easy").onclick=()=>toggle("E2");
+for(const id of ["arm","seed","method"]) $(id).onchange=update;
+window.addEventListener("resize",update);
+toggle("E2.1");
+</script>
+</body></html>

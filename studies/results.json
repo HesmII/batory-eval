@@ -1,0 +1,1786 @@
+{
+  "E2": {
+    "groups": {
+      "all-all": {
+        "strict": {
+          "cost": 1200,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "tie": {
+          "cost": 1200,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "adaptive": {
+          "cost": 2392,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "multi": {
+          "cost": 2400,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "sign": {
+          "cost": 2400,
+          "distinct": 9,
+          "ties": 0,
+          "changes": 0,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            830,
+            830,
+            830,
+            830,
+            830
+          ]
+        }
+      },
+      "all-142": {
+        "strict": {
+          "cost": 1200,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "tie": {
+          "cost": 1200,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "adaptive": {
+          "cost": 2392,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "multi": {
+          "cost": 2400,
+          "distinct": 2,
+          "ties": 0,
+          "changes": 2,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            835,
+            840,
+            840,
+            840,
+            840
+          ]
+        },
+        "sign": {
+          "cost": 2400,
+          "distinct": 9,
+          "ties": 0,
+          "changes": 0,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 840,
+          "path": [
+            830,
+            830,
+            830,
+            830,
+            830,
+            830
+          ]
+        }
+      },
+      "F-all": {
+        "strict": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "tie": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "adaptive": {
+          "cost": 1196,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "multi": {
+          "cost": 1200,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "sign": {
+          "cost": 1200,
+          "distinct": 4,
+          "ties": 0,
+          "changes": 0,
+          "cycles": 0,
+          "missed": 4,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            415,
+            415,
+            415,
+            415
+          ]
+        }
+      },
+      "F-142": {
+        "strict": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "tie": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "adaptive": {
+          "cost": 1196,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "multi": {
+          "cost": 1200,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "sign": {
+          "cost": 1200,
+          "distinct": 4,
+          "ties": 0,
+          "changes": 0,
+          "cycles": 0,
+          "missed": 4,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            415,
+            415,
+            415,
+            415
+          ]
+        }
+      },
+      "C-all": {
+        "strict": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "tie": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "adaptive": {
+          "cost": 1196,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "multi": {
+          "cost": 1200,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "sign": {
+          "cost": 1200,
+          "distinct": 5,
+          "ties": 0,
+          "changes": 0,
+          "cycles": 0,
+          "missed": 5,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            415,
+            415,
+            415,
+            415
+          ]
+        }
+      },
+      "C-142": {
+        "strict": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "tie": {
+          "cost": 600,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "adaptive": {
+          "cost": 1196,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "multi": {
+          "cost": 1200,
+          "distinct": 1,
+          "ties": 0,
+          "changes": 1,
+          "cycles": 0,
+          "missed": 0,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            420,
+            420,
+            420,
+            420,
+            420
+          ]
+        },
+        "sign": {
+          "cost": 1200,
+          "distinct": 5,
+          "ties": 0,
+          "changes": 0,
+          "cycles": 0,
+          "missed": 5,
+          "missed_ties": 0,
+          "regressions": 0,
+          "size": 420,
+          "path": [
+            415,
+            415,
+            415,
+            415,
+            415,
+            415
+          ]
+        }
+      }
+    },
+    "events": {
+      "F": {
+        "any": 0,
+        "repeated": 0
+      },
+      "C": {
+        "any": 0,
+        "repeated": 0
+      }
+    },
+    "tie_minus_strict_pp": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "E2.1": {
+    "groups": {
+      "all-all": {
+        "strict": {
+          "cost": 5400,
+          "distinct": 436,
+          "ties": 59,
+          "changes": 293,
+          "cycles": 0,
+          "missed": 64,
+          "missed_ties": 31,
+          "regressions": 31,
+          "size": 23040,
+          "path": [
+            12586,
+            15194,
+            19090,
+            21422,
+            22323,
+            22840
+          ]
+        },
+        "tie": {
+          "cost": 5400,
+          "distinct": 414,
+          "ties": 59,
+          "changes": 327,
+          "cycles": 2,
+          "missed": 31,
+          "missed_ties": 0,
+          "regressions": 52,
+          "size": 23040,
+          "path": [
+            12586,
+            15246,
+            19405,
+            21662,
+            22454,
+            22840
+          ]
+        },
+        "adaptive": {
+          "cost": 8622,
+          "distinct": 421,
+          "ties": 58,
+          "changes": 302,
+          "cycles": 0,
+          "missed": 45,
+          "missed_ties": 12,
+          "regressions": 37,
+          "size": 23040,
+          "path": [
+            12586,
+            15330,
+            19411,
+            21550,
+            22454,
+            22840
+          ]
+        },
+        "multi": {
+          "cost": 10800,
+          "distinct": 423,
+          "ties": 63,
+          "changes": 297,
+          "cycles": 0,
+          "missed": 49,
+          "missed_ties": 13,
+          "regressions": 36,
+          "size": 23040,
+          "path": [
+            12586,
+            15354,
+            19497,
+            21574,
+            22474,
+            22840
+          ]
+        },
+        "sign": {
+          "cost": 10800,
+          "distinct": 524,
+          "ties": 69,
+          "changes": 206,
+          "cycles": 0,
+          "missed": 208,
+          "missed_ties": 39,
+          "regressions": 6,
+          "size": 23040,
+          "path": [
+            12586,
+            14796,
+            18299,
+            20408,
+            21344,
+            22071
+          ]
+        }
+      },
+      "all-211": {
+        "strict": {
+          "cost": 1800,
+          "distinct": 145,
+          "ties": 21,
+          "changes": 98,
+          "cycles": 0,
+          "missed": 21,
+          "missed_ties": 11,
+          "regressions": 5,
+          "size": 7680,
+          "path": [
+            4204,
+            5130,
+            6331,
+            7132,
+            7370,
+            7578
+          ]
+        },
+        "tie": {
+          "cost": 1800,
+          "distinct": 134,
+          "ties": 22,
+          "changes": 108,
+          "cycles": 0,
+          "missed": 10,
+          "missed_ties": 0,
+          "regressions": 15,
+          "size": 7680,
+          "path": [
+            4204,
+            5072,
+            6605,
+            7243,
+            7370,
+            7578
+          ]
+        },
+        "adaptive": {
+          "cost": 2886,
+          "distinct": 140,
+          "ties": 21,
+          "changes": 102,
+          "cycles": 0,
+          "missed": 16,
+          "missed_ties": 6,
+          "regressions": 9,
+          "size": 7680,
+          "path": [
+            4204,
+            5108,
+            6494,
+            7132,
+            7370,
+            7578
+          ]
+        },
+        "multi": {
+          "cost": 3600,
+          "distinct": 140,
+          "ties": 22,
+          "changes": 104,
+          "cycles": 0,
+          "missed": 18,
+          "missed_ties": 7,
+          "regressions": 13,
+          "size": 7680,
+          "path": [
+            4204,
+            5084,
+            6533,
+            7118,
+            7370,
+            7578
+          ]
+        },
+        "sign": {
+          "cost": 3600,
+          "distinct": 184,
+          "ties": 20,
+          "changes": 75,
+          "cycles": 0,
+          "missed": 78,
+          "missed_ties": 10,
+          "regressions": 1,
+          "size": 7680,
+          "path": [
+            4204,
+            4848,
+            5946,
+            6563,
+            7121,
+            7368
+          ]
+        }
+      },
+      "all-307": {
+        "strict": {
+          "cost": 1800,
+          "distinct": 133,
+          "ties": 23,
+          "changes": 91,
+          "cycles": 0,
+          "missed": 20,
+          "missed_ties": 13,
+          "regressions": 13,
+          "size": 7680,
+          "path": [
+            4076,
+            5064,
+            6709,
+            7476,
+            7586,
+            7620
+          ]
+        },
+        "tie": {
+          "cost": 1800,
+          "distinct": 129,
+          "ties": 22,
+          "changes": 106,
+          "cycles": 2,
+          "missed": 6,
+          "missed_ties": 0,
+          "regressions": 21,
+          "size": 7680,
+          "path": [
+            4076,
+            5174,
+            6769,
+            7551,
+            7620,
+            7620
+          ]
+        },
+        "adaptive": {
+          "cost": 2970,
+          "distinct": 127,
+          "ties": 22,
+          "changes": 94,
+          "cycles": 0,
+          "missed": 11,
+          "missed_ties": 4,
+          "regressions": 15,
+          "size": 7680,
+          "path": [
+            4076,
+            5222,
+            6841,
+            7551,
+            7620,
+            7620
+          ]
+        },
+        "multi": {
+          "cost": 3600,
+          "distinct": 126,
+          "ties": 23,
+          "changes": 89,
+          "cycles": 0,
+          "missed": 15,
+          "missed_ties": 4,
+          "regressions": 13,
+          "size": 7680,
+          "path": [
+            4076,
+            5220,
+            6765,
+            7551,
+            7620,
+            7620
+          ]
+        },
+        "sign": {
+          "cost": 3600,
+          "distinct": 152,
+          "ties": 29,
+          "changes": 65,
+          "cycles": 0,
+          "missed": 54,
+          "missed_ties": 18,
+          "regressions": 2,
+          "size": 7680,
+          "path": [
+            4076,
+            5050,
+            6502,
+            7182,
+            7344,
+            7443
+          ]
+        }
+      },
+      "all-419": {
+        "strict": {
+          "cost": 1800,
+          "distinct": 158,
+          "ties": 15,
+          "changes": 104,
+          "cycles": 0,
+          "missed": 23,
+          "missed_ties": 7,
+          "regressions": 13,
+          "size": 7680,
+          "path": [
+            4306,
+            5000,
+            6050,
+            6814,
+            7367,
+            7642
+          ]
+        },
+        "tie": {
+          "cost": 1800,
+          "distinct": 151,
+          "ties": 15,
+          "changes": 113,
+          "cycles": 0,
+          "missed": 15,
+          "missed_ties": 0,
+          "regressions": 16,
+          "size": 7680,
+          "path": [
+            4306,
+            5000,
+            6031,
+            6868,
+            7464,
+            7642
+          ]
+        },
+        "adaptive": {
+          "cost": 2766,
+          "distinct": 154,
+          "ties": 15,
+          "changes": 106,
+          "cycles": 0,
+          "missed": 18,
+          "missed_ties": 2,
+          "regressions": 13,
+          "size": 7680,
+          "path": [
+            4306,
+            5000,
+            6076,
+            6867,
+            7464,
+            7642
+          ]
+        },
+        "multi": {
+          "cost": 3600,
+          "distinct": 157,
+          "ties": 18,
+          "changes": 104,
+          "cycles": 0,
+          "missed": 16,
+          "missed_ties": 2,
+          "regressions": 10,
+          "size": 7680,
+          "path": [
+            4306,
+            5050,
+            6199,
+            6905,
+            7484,
+            7642
+          ]
+        },
+        "sign": {
+          "cost": 3600,
+          "distinct": 188,
+          "ties": 20,
+          "changes": 66,
+          "cycles": 0,
+          "missed": 76,
+          "missed_ties": 11,
+          "regressions": 3,
+          "size": 7680,
+          "path": [
+            4306,
+            4898,
+            5851,
+            6663,
+            6879,
+            7260
+          ]
+        }
+      },
+      "F-all": {
+        "strict": {
+          "cost": 2700,
+          "distinct": 212,
+          "ties": 28,
+          "changes": 147,
+          "cycles": 0,
+          "missed": 30,
+          "missed_ties": 14,
+          "regressions": 15,
+          "size": 11520,
+          "path": [
+            6293,
+            7590,
+            9631,
+            11069,
+            11426,
+            11520
+          ]
+        },
+        "tie": {
+          "cost": 2700,
+          "distinct": 204,
+          "ties": 28,
+          "changes": 165,
+          "cycles": 1,
+          "missed": 16,
+          "missed_ties": 0,
+          "regressions": 27,
+          "size": 11520,
+          "path": [
+            6293,
+            7616,
+            9765,
+            11139,
+            11460,
+            11520
+          ]
+        },
+        "adaptive": {
+          "cost": 4332,
+          "distinct": 205,
+          "ties": 27,
+          "changes": 151,
+          "cycles": 0,
+          "missed": 21,
+          "missed_ties": 5,
+          "regressions": 18,
+          "size": 11520,
+          "path": [
+            6293,
+            7658,
+            9797,
+            11113,
+            11460,
+            11520
+          ]
+        },
+        "multi": {
+          "cost": 5400,
+          "distinct": 205,
+          "ties": 30,
+          "changes": 149,
+          "cycles": 0,
+          "missed": 22,
+          "missed_ties": 6,
+          "regressions": 17,
+          "size": 11520,
+          "path": [
+            6293,
+            7670,
+            9858,
+            11115,
+            11460,
+            11520
+          ]
+        },
+        "sign": {
+          "cost": 5400,
+          "distinct": 250,
+          "ties": 32,
+          "changes": 104,
+          "cycles": 0,
+          "missed": 97,
+          "missed_ties": 18,
+          "regressions": 3,
+          "size": 11520,
+          "path": [
+            6293,
+            7391,
+            9222,
+            10560,
+            10997,
+            11152
+          ]
+        }
+      },
+      "F-211": {
+        "strict": {
+          "cost": 900,
+          "distinct": 71,
+          "ties": 9,
+          "changes": 50,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 4,
+          "regressions": 3,
+          "size": 3840,
+          "path": [
+            2102,
+            2558,
+            3203,
+            3679,
+            3780,
+            3840
+          ]
+        },
+        "tie": {
+          "cost": 900,
+          "distinct": 67,
+          "ties": 10,
+          "changes": 55,
+          "cycles": 0,
+          "missed": 5,
+          "missed_ties": 0,
+          "regressions": 8,
+          "size": 3840,
+          "path": [
+            2102,
+            2529,
+            3308,
+            3716,
+            3780,
+            3840
+          ]
+        },
+        "adaptive": {
+          "cost": 1440,
+          "distinct": 69,
+          "ties": 9,
+          "changes": 52,
+          "cycles": 0,
+          "missed": 7,
+          "missed_ties": 2,
+          "regressions": 5,
+          "size": 3840,
+          "path": [
+            2102,
+            2547,
+            3271,
+            3679,
+            3780,
+            3840
+          ]
+        },
+        "multi": {
+          "cost": 1800,
+          "distinct": 69,
+          "ties": 10,
+          "changes": 53,
+          "cycles": 0,
+          "missed": 8,
+          "missed_ties": 3,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2102,
+            2535,
+            3291,
+            3665,
+            3780,
+            3840
+          ]
+        },
+        "sign": {
+          "cost": 1800,
+          "distinct": 90,
+          "ties": 9,
+          "changes": 38,
+          "cycles": 0,
+          "missed": 38,
+          "missed_ties": 4,
+          "regressions": 1,
+          "size": 3840,
+          "path": [
+            2102,
+            2417,
+            2977,
+            3389,
+            3652,
+            3735
+          ]
+        }
+      },
+      "F-307": {
+        "strict": {
+          "cost": 900,
+          "distinct": 65,
+          "ties": 12,
+          "changes": 46,
+          "cycles": 0,
+          "missed": 10,
+          "missed_ties": 7,
+          "regressions": 6,
+          "size": 3840,
+          "path": [
+            2038,
+            2532,
+            3425,
+            3806,
+            3806,
+            3840
+          ]
+        },
+        "tie": {
+          "cost": 900,
+          "distinct": 62,
+          "ties": 11,
+          "changes": 53,
+          "cycles": 1,
+          "missed": 3,
+          "missed_ties": 0,
+          "regressions": 10,
+          "size": 3840,
+          "path": [
+            2038,
+            2587,
+            3469,
+            3806,
+            3840,
+            3840
+          ]
+        },
+        "adaptive": {
+          "cost": 1500,
+          "distinct": 61,
+          "ties": 11,
+          "changes": 47,
+          "cycles": 0,
+          "missed": 5,
+          "missed_ties": 2,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2038,
+            2611,
+            3510,
+            3806,
+            3840,
+            3840
+          ]
+        },
+        "multi": {
+          "cost": 1800,
+          "distinct": 61,
+          "ties": 12,
+          "changes": 45,
+          "cycles": 0,
+          "missed": 7,
+          "missed_ties": 2,
+          "regressions": 6,
+          "size": 3840,
+          "path": [
+            2038,
+            2610,
+            3472,
+            3806,
+            3840,
+            3840
+          ]
+        },
+        "sign": {
+          "cost": 1800,
+          "distinct": 72,
+          "ties": 14,
+          "changes": 33,
+          "cycles": 0,
+          "missed": 25,
+          "missed_ties": 9,
+          "regressions": 1,
+          "size": 3840,
+          "path": [
+            2038,
+            2525,
+            3315,
+            3638,
+            3736,
+            3769
+          ]
+        }
+      },
+      "F-419": {
+        "strict": {
+          "cost": 900,
+          "distinct": 76,
+          "ties": 7,
+          "changes": 51,
+          "cycles": 0,
+          "missed": 11,
+          "missed_ties": 3,
+          "regressions": 6,
+          "size": 3840,
+          "path": [
+            2153,
+            2500,
+            3003,
+            3584,
+            3840,
+            3840
+          ]
+        },
+        "tie": {
+          "cost": 900,
+          "distinct": 75,
+          "ties": 7,
+          "changes": 57,
+          "cycles": 0,
+          "missed": 8,
+          "missed_ties": 0,
+          "regressions": 9,
+          "size": 3840,
+          "path": [
+            2153,
+            2500,
+            2988,
+            3617,
+            3840,
+            3840
+          ]
+        },
+        "adaptive": {
+          "cost": 1392,
+          "distinct": 75,
+          "ties": 7,
+          "changes": 52,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 1,
+          "regressions": 6,
+          "size": 3840,
+          "path": [
+            2153,
+            2500,
+            3016,
+            3628,
+            3840,
+            3840
+          ]
+        },
+        "multi": {
+          "cost": 1800,
+          "distinct": 75,
+          "ties": 8,
+          "changes": 51,
+          "cycles": 0,
+          "missed": 7,
+          "missed_ties": 1,
+          "regressions": 4,
+          "size": 3840,
+          "path": [
+            2153,
+            2525,
+            3095,
+            3644,
+            3840,
+            3840
+          ]
+        },
+        "sign": {
+          "cost": 1800,
+          "distinct": 88,
+          "ties": 9,
+          "changes": 33,
+          "cycles": 0,
+          "missed": 34,
+          "missed_ties": 5,
+          "regressions": 1,
+          "size": 3840,
+          "path": [
+            2153,
+            2449,
+            2930,
+            3533,
+            3609,
+            3648
+          ]
+        }
+      },
+      "C-all": {
+        "strict": {
+          "cost": 2700,
+          "distinct": 224,
+          "ties": 31,
+          "changes": 146,
+          "cycles": 0,
+          "missed": 34,
+          "missed_ties": 17,
+          "regressions": 16,
+          "size": 11520,
+          "path": [
+            6293,
+            7604,
+            9459,
+            10353,
+            10897,
+            11320
+          ]
+        },
+        "tie": {
+          "cost": 2700,
+          "distinct": 210,
+          "ties": 31,
+          "changes": 162,
+          "cycles": 1,
+          "missed": 15,
+          "missed_ties": 0,
+          "regressions": 25,
+          "size": 11520,
+          "path": [
+            6293,
+            7630,
+            9640,
+            10523,
+            10994,
+            11320
+          ]
+        },
+        "adaptive": {
+          "cost": 4290,
+          "distinct": 216,
+          "ties": 31,
+          "changes": 151,
+          "cycles": 0,
+          "missed": 24,
+          "missed_ties": 7,
+          "regressions": 19,
+          "size": 11520,
+          "path": [
+            6293,
+            7672,
+            9614,
+            10437,
+            10994,
+            11320
+          ]
+        },
+        "multi": {
+          "cost": 5400,
+          "distinct": 218,
+          "ties": 33,
+          "changes": 148,
+          "cycles": 0,
+          "missed": 27,
+          "missed_ties": 7,
+          "regressions": 19,
+          "size": 11520,
+          "path": [
+            6293,
+            7684,
+            9639,
+            10459,
+            11014,
+            11320
+          ]
+        },
+        "sign": {
+          "cost": 5400,
+          "distinct": 274,
+          "ties": 37,
+          "changes": 102,
+          "cycles": 0,
+          "missed": 111,
+          "missed_ties": 21,
+          "regressions": 3,
+          "size": 11520,
+          "path": [
+            6293,
+            7405,
+            9077,
+            9848,
+            10347,
+            10919
+          ]
+        }
+      },
+      "C-211": {
+        "strict": {
+          "cost": 900,
+          "distinct": 74,
+          "ties": 12,
+          "changes": 48,
+          "cycles": 0,
+          "missed": 12,
+          "missed_ties": 7,
+          "regressions": 2,
+          "size": 3840,
+          "path": [
+            2102,
+            2572,
+            3128,
+            3453,
+            3590,
+            3738
+          ]
+        },
+        "tie": {
+          "cost": 900,
+          "distinct": 67,
+          "ties": 12,
+          "changes": 53,
+          "cycles": 0,
+          "missed": 5,
+          "missed_ties": 0,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2102,
+            2543,
+            3297,
+            3527,
+            3590,
+            3738
+          ]
+        },
+        "adaptive": {
+          "cost": 1446,
+          "distinct": 71,
+          "ties": 12,
+          "changes": 50,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 4,
+          "regressions": 4,
+          "size": 3840,
+          "path": [
+            2102,
+            2561,
+            3223,
+            3453,
+            3590,
+            3738
+          ]
+        },
+        "multi": {
+          "cost": 1800,
+          "distinct": 71,
+          "ties": 12,
+          "changes": 51,
+          "cycles": 0,
+          "missed": 10,
+          "missed_ties": 4,
+          "regressions": 6,
+          "size": 3840,
+          "path": [
+            2102,
+            2549,
+            3242,
+            3453,
+            3590,
+            3738
+          ]
+        },
+        "sign": {
+          "cost": 1800,
+          "distinct": 94,
+          "ties": 11,
+          "changes": 37,
+          "cycles": 0,
+          "missed": 40,
+          "missed_ties": 6,
+          "regressions": 0,
+          "size": 3840,
+          "path": [
+            2102,
+            2431,
+            2969,
+            3174,
+            3469,
+            3633
+          ]
+        }
+      },
+      "C-307": {
+        "strict": {
+          "cost": 900,
+          "distinct": 68,
+          "ties": 11,
+          "changes": 45,
+          "cycles": 0,
+          "missed": 10,
+          "missed_ties": 6,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2038,
+            2532,
+            3284,
+            3670,
+            3780,
+            3780
+          ]
+        },
+        "tie": {
+          "cost": 900,
+          "distinct": 67,
+          "ties": 11,
+          "changes": 53,
+          "cycles": 1,
+          "missed": 3,
+          "missed_ties": 0,
+          "regressions": 11,
+          "size": 3840,
+          "path": [
+            2038,
+            2587,
+            3300,
+            3745,
+            3780,
+            3780
+          ]
+        },
+        "adaptive": {
+          "cost": 1470,
+          "distinct": 66,
+          "ties": 11,
+          "changes": 47,
+          "cycles": 0,
+          "missed": 6,
+          "missed_ties": 2,
+          "regressions": 8,
+          "size": 3840,
+          "path": [
+            2038,
+            2611,
+            3331,
+            3745,
+            3780,
+            3780
+          ]
+        },
+        "multi": {
+          "cost": 1800,
+          "distinct": 65,
+          "ties": 11,
+          "changes": 44,
+          "cycles": 0,
+          "missed": 8,
+          "missed_ties": 2,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2038,
+            2610,
+            3293,
+            3745,
+            3780,
+            3780
+          ]
+        },
+        "sign": {
+          "cost": 1800,
+          "distinct": 80,
+          "ties": 15,
+          "changes": 32,
+          "cycles": 0,
+          "missed": 29,
+          "missed_ties": 9,
+          "regressions": 1,
+          "size": 3840,
+          "path": [
+            2038,
+            2525,
+            3187,
+            3544,
+            3608,
+            3674
+          ]
+        }
+      },
+      "C-419": {
+        "strict": {
+          "cost": 900,
+          "distinct": 82,
+          "ties": 8,
+          "changes": 53,
+          "cycles": 0,
+          "missed": 12,
+          "missed_ties": 4,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2153,
+            2500,
+            3047,
+            3230,
+            3527,
+            3802
+          ]
+        },
+        "tie": {
+          "cost": 900,
+          "distinct": 76,
+          "ties": 8,
+          "changes": 56,
+          "cycles": 0,
+          "missed": 7,
+          "missed_ties": 0,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2153,
+            2500,
+            3043,
+            3251,
+            3624,
+            3802
+          ]
+        },
+        "adaptive": {
+          "cost": 1374,
+          "distinct": 79,
+          "ties": 8,
+          "changes": 54,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 1,
+          "regressions": 7,
+          "size": 3840,
+          "path": [
+            2153,
+            2500,
+            3060,
+            3239,
+            3624,
+            3802
+          ]
+        },
+        "multi": {
+          "cost": 1800,
+          "distinct": 82,
+          "ties": 10,
+          "changes": 53,
+          "cycles": 0,
+          "missed": 9,
+          "missed_ties": 1,
+          "regressions": 6,
+          "size": 3840,
+          "path": [
+            2153,
+            2525,
+            3104,
+            3261,
+            3644,
+            3802
+          ]
+        },
+        "sign": {
+          "cost": 1800,
+          "distinct": 100,
+          "ties": 11,
+          "changes": 33,
+          "cycles": 0,
+          "missed": 42,
+          "missed_ties": 6,
+          "regressions": 2,
+          "size": 3840,
+          "path": [
+            2153,
+            2449,
+            2921,
+            3130,
+            3270,
+            3612
+          ]
+        }
+      }
+    },
+    "events": {
+      "F": {
+        "any": 11,
+        "repeated": 1
+      },
+      "C": {
+        "any": 12,
+        "repeated": 3
+      }
+    },
+    "tie_minus_strict_pp": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
