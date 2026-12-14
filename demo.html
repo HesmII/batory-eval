@@ -65,10 +65,11 @@ header{padding:16px 0}.brand{font-size:17px;gap:6px}.brand svg{height:24px}.sour
 .controls{padding-top:14px;flex-direction:column;align-items:stretch}.dots{gap:4px}.dots button{padding:6px 8px;flex:1;font-size:12px}
 .nav button{flex:1}.grid{gap:12px}.hit{min-width:23px;height:25px}.cell{gap:3px}.comparison{gap:5px;font-size:14px}
 }
+header nav{display:flex;gap:18px;font-size:14px;font-weight:600}header a{color:#146451;text-underline-offset:4px}header{flex-wrap:wrap}@media(max-width:720px){header nav{order:3;width:100%}}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 8h19a8 8 0 0 1 0 16H11" stroke="#146451" stroke-width="4" fill="none"/><circle cx="7" cy="8" r="6" fill="#112b40"/><path d="M14 16 2 24l12 8Z" fill="#146451"/></svg>Batory Eval</div><span class="source">v0.2.0 · Offline demo</span></header>
+<header><div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 8h19a8 8 0 0 1 0 16H11" stroke="#146451" stroke-width="4" fill="none"/><circle cx="7" cy="8" r="6" fill="#112b40"/><path d="M14 16 2 24l12 8Z" fill="#146451"/></svg>Batory Eval</div><nav aria-label="Project"><a href="./">Research Report</a><a href="https://github.com/HesmII/batory-eval">GitHub</a></nav><span class="source">v0.2.0 · Interactive Demo</span></header>
 <main>
 <div class="row intro">
 <div><h1 id="title">Two wins. Zero gain.</h1><p>Does a better score each round mean a better final result?</p></div>
@@ -91,7 +92,7 @@ header{padding:16px 0}.brand{font-size:17px;gap:6px}.brand svg{height:24px}.sour
 <p>The holdout is a separate set of tasks reserved for comparing the starting and final states. Both examples are synthetic. They show how to read a trace and cannot measure how often a cycle occurs in practice.</p>
 </details>
 </main>
-<footer><span id="file"></span><span>Synthetic data · No network access</span></footer>
+<footer><span id="file"></span><span>Synthetic data · Client-side execution</span></footer>
 <script type="application/json" id="traces">{"cycle":{"schema":1,"baseline":"alpha","holdout":["h1","h2","h3","h4"],"rounds":[{"candidate":"beta","panel":["a1","a2","a3"]},{"candidate":"alpha","panel":["b1","b2","b3"]}],"scores":{"alpha":{"a1":1,"a2":0,"a3":0,"b1":1,"b2":1,"b3":0,"h1":1,"h2":1,"h3":0,"h4":0},"beta":{"a1":1,"a2":1,"a3":0,"b1":1,"b2":0,"b3":0,"h1":1,"h2":0,"h3":0,"h4":0}}},"gain":{"schema":1,"baseline":"v1","holdout":["unseen"],"rounds":[{"candidate":"v2","panel":["selection"]}],"scores":{"v1":{"selection":0,"unseen":0},"v2":{"selection":1,"unseen":1}}}}</script>
 <script>
 "use strict";
