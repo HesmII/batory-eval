@@ -1,10 +1,12 @@
-![Batory Replay — Replay and verify selection decisions](docs/assets/cover.svg)
+![Batory Eval — Replay and verify selection decisions](docs/assets/cover.svg)
 
-# Batory Replay
+# Batory Eval
 
-**Audit the decisions behind a score.** Batory Replay reconstructs an ordered series of proposals, flags returns to earlier states and compares the endpoint with a fixed baseline on unseen tasks.
+**Audit the decisions behind a score.** Batory Eval reconstructs an ordered series of proposals, flags returns to earlier states and compares the endpoint with a fixed baseline on unseen tasks.
 
 [**Run a replay**](#quick-start) &nbsp;·&nbsp; [**Explore the report**](report.html) &nbsp;·&nbsp; [**Read the studies**](studies/README.md) &nbsp;·&nbsp; [**MIT license**](LICENSE)
+
+[Live report](https://hesmii.github.io/batory-eval/) &nbsp;·&nbsp; [Try the demo](https://hesmii.github.io/batory-eval/demo.html) &nbsp;·&nbsp; [Share feedback](https://github.com/HesmII/batory-eval/issues/new?template=feedback.md)
 
 ## Same accuracy, different mistakes
 

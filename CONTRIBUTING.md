@@ -1,4 +1,4 @@
-# Contributing to Batory Replay
+# Contributing to Batory Eval
 
 Start with the [example](README.md) and the [protocol](docs/protocol.md). The most useful feedback is a small trace that exposes an ambiguous decision or an inconsistency between the two calculations.
 

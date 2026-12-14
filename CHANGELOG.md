@@ -1,6 +1,6 @@
 # Release notes
 
-## 0.2.0 · Release candidate
+## 0.2.0 · 14 December 2026
 
 - Explore [the offline report](report.html) and compare five decision rules across groups and data splits.
 - Rebuild E2, E3 and E2.1 from [recorded choices](studies/README.md) with one Python command. The new tests compare the console output data and browser snapshot against a common reference.
@@ -9,7 +9,7 @@
 
 ## 0.1.0 · Earlier review draft
 
-Batory Replay reconstructs an ordered selection trace and measures whether local wins led to a better endpoint.
+Batory Eval reconstructs an ordered selection trace and measures whether local wins led to a better endpoint.
 
 - Replay strict binary comparisons and flag accepted returns to earlier states.
 - Score the baseline and endpoint on a shared holdout. Verify the input digest, decisions and gain with a separate paired calculation.
